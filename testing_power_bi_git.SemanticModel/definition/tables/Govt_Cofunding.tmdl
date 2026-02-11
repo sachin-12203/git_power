@@ -1,0 +1,83 @@
+table Govt_Cofunding
+	lineageTag: d7285365-181d-431c-b269-a24e488ad009
+
+	column State
+		dataType: string
+		lineageTag: 7708cd43-af8d-4889-975f-43be847438ae
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 66f672db-dbd6-44f0-a2fc-19b94dda5fc7
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Intervention
+		dataType: string
+		lineageTag: 6d74b36b-becf-4f3c-9efb-356b48656660
+		summarizeBy: none
+		sourceColumn: Intervention
+
+		annotation SummarizationSetBy = Automatic
+
+	column Leverage_USD_M
+		dataType: double
+		lineageTag: 1e6113f4-0de6-4765-8767-d7f5b18b9e5a
+		summarizeBy: sum
+		sourceColumn: Leverage_USD_M
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Secured_USD_M
+		dataType: double
+		lineageTag: c5027c3b-e5ff-42a2-ae93-4ce8a18868dd
+		summarizeBy: sum
+		sourceColumn: Secured_USD_M
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column To_Be_Secured_USD_M
+		dataType: double
+		lineageTag: cf419e9f-0152-470d-8cb9-6d0766939af6
+		summarizeBy: sum
+		sourceColumn: To_Be_Secured_USD_M
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Total_USD_M
+		dataType: double
+		lineageTag: 50b457fa-a72e-4a57-8c43-120981ccabe6
+		summarizeBy: sum
+		sourceColumn: Total_USD_M
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Govt_Cofunding = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\sachi\Downloads\Funding_Metrics_Data.xlsx"), null, true),
+				    Govt_Cofunding_Sheet = Source{[Item="Govt_Cofunding",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Govt_Cofunding_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"State", type text}, {"Year", Int64.Type}, {"Intervention", type text}, {"Leverage_USD_M", type number}, {"Secured_USD_M", type number}, {"To_Be_Secured_USD_M", type number}, {"Total_USD_M", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

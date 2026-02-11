@@ -1,0 +1,73 @@
+table Private_Cofunding_Aligned
+	lineageTag: 770ad9da-e252-4a8e-940e-8a01cfdb8518
+
+	column State
+		dataType: string
+		lineageTag: 83eb54a3-c88f-47ce-943b-e2b666475fbd
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: c7c6c0f4-ad22-4e74-8dd8-5cdf4a55b352
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Intervention
+		dataType: string
+		lineageTag: e42cd3af-7c98-4744-8e00-c28a0579ed3b
+		summarizeBy: none
+		sourceColumn: Intervention
+
+		annotation SummarizationSetBy = Automatic
+
+	column Secured_USD_M
+		dataType: double
+		lineageTag: 56b5ade1-356e-4ab0-b529-5335f2809fe9
+		summarizeBy: sum
+		sourceColumn: Secured_USD_M
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column To_Be_Secured_USD_M
+		dataType: double
+		lineageTag: d7b8928f-e790-4921-9a4d-3d94e7e7ca19
+		summarizeBy: sum
+		sourceColumn: To_Be_Secured_USD_M
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Total_USD_M
+		dataType: double
+		lineageTag: 38dc90be-7d54-4732-b5b7-6db81588f518
+		summarizeBy: sum
+		sourceColumn: Total_USD_M
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Private_Cofunding_Aligned = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\sachi\Downloads\Funding_Metrics_Data.xlsx"), null, true),
+				    Private_Cofunding_Aligned_Sheet = Source{[Item="Private_Cofunding_Aligned",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Private_Cofunding_Aligned_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"State", type text}, {"Year", Int64.Type}, {"Intervention", type text}, {"Secured_USD_M", type number}, {"To_Be_Secured_USD_M", type number}, {"Total_USD_M", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

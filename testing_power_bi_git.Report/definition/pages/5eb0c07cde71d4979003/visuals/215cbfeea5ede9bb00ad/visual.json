@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "215cbfeea5ede9bb00ad",
+  "position": {
+    "x": 557.12021976917538,
+    "y": 150.94390190790466,
+    "z": 2,
+    "height": 336.19323606760582,
+    "width": 723.15851186787052
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Private_Cofunding"
+                    }
+                  },
+                  "Property": "Intervention"
+                }
+              },
+              "queryRef": "Private_Cofunding.Intervention",
+              "nativeQueryRef": "Intervention",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Private_Cofunding"
+                        }
+                      },
+                      "Property": "Total_USD_M"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "CountNonNull(Private_Cofunding.Total_USD_M)",
+              "nativeQueryRef": "Total_USD_M"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Private_Cofunding"
+                      }
+                    },
+                    "Property": "Total_USD_M"
+                  }
+                },
+                "Function": 5
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c456462fc74012f6a891",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Private_Cofunding"
+              }
+            },
+            "Property": "Intervention"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "158fb1d86f09be4750dc",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Private_Cofunding"
+                  }
+                },
+                "Property": "Total_USD_M"
+              }
+            },
+            "Function": 5
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

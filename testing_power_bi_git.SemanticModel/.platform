@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "testing_power_bi_git"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "37968a2a-16fb-49a8-8ede-47ddcc2a1381"
+  }
+}

@@ -1,0 +1,22 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Private_Cofunding","Private_Cofunding_Aligned","State_Master","Value_For_Money","Govt_Cofunding"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Private_Cofunding
+ref table Private_Cofunding_Aligned
+ref table State_Master
+ref table Value_For_Money
+ref table Govt_Cofunding
+
+ref cultureInfo en-IN
+

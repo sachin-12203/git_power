@@ -1,0 +1,66 @@
+table Private_Cofunding
+	lineageTag: 9f1129f8-5ee0-4e25-9a2c-8089cf53a6d9
+
+	column State
+		dataType: string
+		lineageTag: 7b0eab55-53ab-404c-a5e2-6c0efcf5abc4
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: string
+		lineageTag: 75cd2f6f-566f-457b-a5e3-3a7a5ba8a398
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Intervention
+		dataType: string
+		lineageTag: 937dd705-6a29-4949-ac6f-4059f6e175eb
+		summarizeBy: none
+		sourceColumn: Intervention
+
+		annotation SummarizationSetBy = Automatic
+
+	column Secured_USD_M
+		dataType: string
+		lineageTag: 4f4929d0-5bcf-46b1-81c7-53381e650d5c
+		summarizeBy: none
+		sourceColumn: Secured_USD_M
+
+		annotation SummarizationSetBy = Automatic
+
+	column To_Be_Secured_USD_M
+		dataType: string
+		lineageTag: ab7f37d9-5dd5-4f38-b1db-9f2ea82a7e77
+		summarizeBy: none
+		sourceColumn: To_Be_Secured_USD_M
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_USD_M
+		dataType: string
+		lineageTag: 65168104-2cef-43a6-8fe9-5773d3a1f607
+		summarizeBy: none
+		sourceColumn: Total_USD_M
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Private_Cofunding = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\sachi\Downloads\Funding_Metrics_Data.xlsx"), null, true),
+				    Private_Cofunding_Sheet = Source{[Item="Private_Cofunding",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Private_Cofunding_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Year", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

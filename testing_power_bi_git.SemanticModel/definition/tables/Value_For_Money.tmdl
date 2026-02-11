@@ -1,0 +1,55 @@
+table Value_For_Money
+	lineageTag: 718f7d45-0f94-440a-b99f-e7093fcff378
+
+	column State
+		dataType: string
+		lineageTag: 068ff1d8-bd49-49d5-ae52-f6c0fa31c0cc
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2129d504-dd29-4bc7-87c3-68f4375bf8ec
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Achievement_USD
+		dataType: double
+		lineageTag: c21edbc7-3cca-43be-85c6-e6a67253c7ec
+		summarizeBy: sum
+		sourceColumn: Achievement_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Target_USD
+		dataType: double
+		lineageTag: e807a7ae-2938-45d0-a8e1-71f4e13483c4
+		summarizeBy: sum
+		sourceColumn: Target_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Value_For_Money = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\sachi\Downloads\Funding_Metrics_Data.xlsx"), null, true),
+				    Value_For_Money_Sheet = Source{[Item="Value_For_Money",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Value_For_Money_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"State", type text}, {"Year", Int64.Type}, {"Achievement_USD", type number}, {"Target_USD", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

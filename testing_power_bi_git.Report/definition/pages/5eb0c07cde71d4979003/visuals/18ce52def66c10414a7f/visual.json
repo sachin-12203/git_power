@@ -1,0 +1,132 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "18ce52def66c10414a7f",
+  "position": {
+    "x": 0,
+    "y": 150.94390190790466,
+    "z": 0,
+    "height": 358.14871270875562,
+    "width": 510.46483190673212,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Govt_Cofunding"
+                    }
+                  },
+                  "Property": "State"
+                }
+              },
+              "queryRef": "Govt_Cofunding.State",
+              "nativeQueryRef": "State"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Govt_Cofunding"
+                        }
+                      },
+                      "Property": "Leverage_USD_M"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Govt_Cofunding.Leverage_USD_M)",
+              "nativeQueryRef": "Sum of Leverage_USD_M"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Govt_Cofunding"
+                        }
+                      },
+                      "Property": "Secured_USD_M"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Govt_Cofunding.Secured_USD_M)",
+              "nativeQueryRef": "Sum of Secured_USD_M"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5fd509106791e87a25a6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Govt_Cofunding"
+              }
+            },
+            "Property": "State"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2b2f53f2e3ee9b90dd04",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Govt_Cofunding"
+                  }
+                },
+                "Property": "Leverage_USD_M"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "18ead0f96cbeb7672236",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Govt_Cofunding"
+                  }
+                },
+                "Property": "Secured_USD_M"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
